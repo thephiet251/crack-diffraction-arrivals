@@ -9,7 +9,7 @@ combinatorics that the paper rests on.  It needs no library: Lean 4 core only.
 
 Tested with Lean 4.23.0.  Nothing trusts the compiler: the computational
 theorems use "decide +kernel", not "native_decide", so the Lean kernel checks
-them.  #print axioms reports, for all nineteen theorems, nothing beyond
+them.  #print axioms reports, for all twenty-two theorems, nothing beyond
 propext and Quot.sound, and the computational ones depend on no axiom at all.
 
 WHAT IS PROVED
