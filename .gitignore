@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+_l2_*.log
+_r1.log
+_r2_*.log
+flip_local.log
+flip_local_rigid2.log
+flip_single.log
+flip_systematic.log
+baseline.log
+.DS_Store
