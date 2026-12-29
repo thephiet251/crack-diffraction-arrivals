@@ -106,23 +106,21 @@ for y, key, nm, c in [(1.0, "A", "$\\mathcal{C}_A$", "#1b3b6f"),
     for t, m in sp[key]:
         hgt = 0.62*2.0**(-m/2)/2.0**(-0.5)
         a.vlines(t, y, y+hgt, color=c, lw=2.6)
-        lane = lane+1 if t-lastt < 1.3 else 0
+        lane = lane+1 if t-lastt < 0.4 else 0
         lastt = t
-        a.annotate("$k^{-%d/2}$" % m, (t, y+hgt+0.05+0.19*lane),
-                   ha="center", fontsize=8.5, color=c)
+        a.annotate("%d" % m, (t+0.10*lane, y+hgt+0.03),
+                   ha="left" if lane else "center", fontsize=11, color=c)
     a.annotate(nm, (tmin-0.45, y), ha="right", va="bottom", fontsize=13, color=c)
 a.vlines(Lf, -0.1, 1.92, color="k", ls=":", lw=1.4)
 a.annotate("first arrival (identical)", (Lf+0.25, 1.94), ha="left", fontsize=9)
 a.set_xlim(tmin-1.4, tmax+0.8); a.set_ylim(-0.25, 2.25)
 a.set_yticks([]); a.set_xlabel("arrival time $t$", fontsize=11)
-a.set_title("diffraction arrival spectrum, one receiver pair", fontsize=13)
+a.set_title("$\\mathcal{S}(x,y)$ at one receiver pair, labelled by $n$", fontsize=13)
 for s in ["top", "right", "left"]:
     a.spines[s].set_visible(False)
-fig.suptitle("Same relative convex hull (dashed), same boundary first-arrival "
-             "data: different interior diffraction index and different arrival "
-             "spectrum", fontsize=12.5, y=0.99)
-fig.tight_layout(rect=[0,0,1,0.94])
-fig.savefig(os.path.join(HERE, "../fig/hull_blindness.png"), dpi=150)
+fig.tight_layout()
+os.makedirs(os.path.join(HERE, "fig"), exist_ok=True)
+fig.savefig(os.path.join(HERE, "fig/hull_blindness.png"), dpi=150)
 print("wrote hull_blindness.png")
 print("C_A arrivals:", len(sp["A"]), " C_B arrivals:", len(sp["B"]),
       " first arrival %.4f" % Lf)

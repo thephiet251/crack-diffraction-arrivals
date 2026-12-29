@@ -9,3 +9,6 @@ flip_single.log
 flip_systematic.log
 baseline.log
 .DS_Store
+independent/enumerate
+signal/*.pdf
+signal/*.png

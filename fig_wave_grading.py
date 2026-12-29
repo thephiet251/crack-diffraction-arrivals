@@ -42,7 +42,7 @@ a.annotate("source", SRC, textcoords="offset points", xytext=(10, -12),
 a.annotate("receiver", REC, textcoords="offset points", xytext=(8, 4),
            fontsize=11)
 a.set_aspect("equal"); a.set_xticks([]); a.set_yticks([])
-a.set_title("a slit, and three geodesics", fontsize=12.5)
+a.set_title("a slit, and three trajectories", fontsize=12.5)
 
 taus = np.linspace(2.2, 6.0, 3801)
 a = ax[1]
@@ -51,7 +51,7 @@ for lab, z, st in (("sound-hard", hard, "-"), ("sound-soft", soft, "--")):
     a.semilogy(taus, np.abs(U)/np.abs(U).max(), st, lw=1.1, label=lab)
 for nmm, m, t, via in G:
     a.axvline(t, color=COL[m], lw=0.9, ls=":", alpha=0.8)
-    a.annotate("$m=%d$" % m, (t, 0.25), rotation=90, ha="right", va="top",
+    a.annotate("$n=%d$" % m, (t, 0.25), rotation=90, ha="right", va="top",
                fontsize=8, color=COL[m])
 a.set_ylim(1e-8, 4.0)
 a.set_xlabel(r"$\tau$", fontsize=12)
@@ -70,16 +70,17 @@ for i, (nmm, m, t, via) in enumerate(G):
     y = abs(r["c"][i])*kk**(-r["p"][i])
     a.loglog(kk, y, "-", color=COL[m], lw=1.7)
     a.loglog(kk, abs(r["c"][i])*kk**(-(1.0+m)/2.0), ":", color=COL[m], lw=1.0)
-    a.annotate("%s, $m=%d$: $%.3f$" % (nmm, m, r["p"][i]), (kk[-1], y[-1]),
+    a.annotate("%s, $n=%d$: $%.3f$" % (nmm, m, r["p"][i]), (kk[-1], y[-1]),
                textcoords="offset points", xytext=(6, -3), fontsize=9,
                color=COL[m])
 a.set_xlim(38, 500)
 a.set_xlabel("$k$", fontsize=12)
 a.set_ylabel("$|A_j(k)|$", fontsize=11)
-a.set_title("orders on the hard crack, dotted: $(1+m)/2$", fontsize=12.5)
+a.set_title("orders on the hard crack, dotted: $(1+n)/2$", fontsize=12.5)
 fig.tight_layout()
-fig.savefig("../fig/wave_grading.png", dpi=150)
+os.makedirs("fig", exist_ok=True)
+fig.savefig("fig/wave_grading.png", dpi=150)
 print("wrote wave_grading.png   residual %.2e" % r["rel"])
 for i, (nmm, m, t, via) in enumerate(G):
-    print("   %-14s m=%d  order %7.3f (+/- %.3f)  predicted %.2f"
+    print("   %-14s n=%d  order %7.3f (+/- %.3f)  predicted %.2f"
           % (nmm, m, r["p"][i], r["err"][i], (1.0+m)/2.0))

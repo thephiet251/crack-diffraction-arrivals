@@ -1,100 +1,101 @@
-# Code and machine-checked proofs for *Beyond the Relative Convex Hull*
+# Code for *Beyond the Relative Convex Hull*
 
-This repository holds the computations and the Lean sources behind
+This repository holds the computations behind
 
 > Dau The Phiet and Phan Thanh An,
 > *Beyond the Relative Convex Hull: Diffraction Arrivals and the Hidden Part of a Crack*,
 > [arXiv:2612.15098](https://arxiv.org/abs/2612.15098).
 
-Everything the paper reports as computed is produced by the scripts here, and
-everything it reports as machine-checked is in `lean/`.
+The paper was rewritten after its first arXiv version. **Section, table and
+figure numbers in this file refer to the revised manuscript.** What belongs only
+to version 1 is kept and listed at the end.
 
 ## Requirements
 
-Python 3 with `numpy` and `scipy`; the two figure scripts also use
-`matplotlib`. No other dependency. The Lean part needs Lean 4.23.0 and no
-library beyond the Lean core — in particular, no mathlib.
+Python 3 with `numpy`, `scipy` and `matplotlib`. The scripts in `independent/`
+that enumerate placements need a C compiler. Run each script from its own
+directory.
 
-## Layout
+## The computations of the revised manuscript
 
-| path | contents |
+**Section 6.1, blindness of the first arrival** (top directory and `independent/`)
+
+| script | what it gives |
 |---|---|
-| `*.py` | the pipeline: forward solver, arrival spectrum, branch separation, reconstruction, experiments |
-| `data/` | the configurations and the precomputed fields the experiments read |
-| `lean/` | `CrackLemmas.lean`, the machine-checked finite claims |
+| `independent/check_distances.py` | the 496 equal first arrivals and pivot counts, the hull area, the depth of E and F |
+| `independent/check_blindness_and_paths.py` | the two areas, the singular values and condition numbers of the Jacobians |
+| `check_hull_coefficient.py` | the ratio 1.12 of Keller's coefficients at D |
+| `fig_hull_blindness.py` | Figure 1 |
 
-The entry points worth knowing:
+**Section 6.2, reconstruction from the signal** (`signal/`)
 
-- `crack_spiral.py`, `make_crack_spiral.py`, `make_crack_blind.py` — the two
-  test cracks: the spiral with buried vertices, and the pair sharing a
-  relative convex hull.
-- `solver_dijkstra.py`, `sectors_exact.py`, `sectors_fast.py` — admissible
-  distance and the diffractive sectors.
-- `diffraction.py`, `branches.py` — the arrival spectrum and its branches.
-- `reconstruct.py` — the reconstruction of Section 5.2.
-- `rigid1_candidates.py` … `rigid5_perturb.py` — the framework step, from
-  candidate enumeration to the perturbation study.
-- `wave_*.py`, `exp_wave_*.py`, `fit_orders.py` — the scattering computation
-  of Section 5.3 and the fit of the orders.
+| script | what it gives |
+|---|---|
+| `recon.py` | the signal of a crack as a list of (P, P', c, n); a module |
+| `front.py` | the advancing front and the final comparison on C_N and C_E, and on a third spiral, C_R, that is not in the paper |
+| `random_reconstructions.py SEED SECONDS rnd 8` | the same on random arcs; `amb 9` in place of `rnd 8` takes the arcs of `ambiguous_arcs.txt` |
+| `forests.py SEED SECONDS` | rank of the visible lengths on random forests |
+| `propagation_of_errors.py` | margins of the two cracks, errors against the bounds of Proposition 4.6 |
+| `with_reflections.py` | the front when a leg may reflect once; it does **not** find the crack, as the paper says |
+| `fig_tri.py` | Figure 2 |
 
-## Reproducing what the paper states
+**Section 6.3, a crack that its shortest arrivals do not determine** (`signal/`)
 
-**Table 1, the noise study.**
+| script | what it gives |
+|---|---|
+| `ambiguous_cracks.py` | the seven last legs of C_N, the rank of J, the deformation and the comparison of the data |
+| `ambiguous_cracks.py SEED SECONDS` | the rank of J on random arcs |
+| `check_stratum.py` | C_N lies in a stratum: twenty displacements at each of two sizes |
+| `visible_pairs.py` | rank with all visible pairs, on C_N and on the arcs of `ambiguous_arcs.txt` |
+| `propagation_of_errors.py` | the count of branches at three turns, 29 and 24 in common |
+| `fig_ambiguous_arc.py` | Figure 3 |
 
-```
-python3 make_table_noise.py
-```
+**Section 6.4, arrivals from a wave computation**
 
-Twelve realizations at each of four noise levels, in three regimes. The first
-block, with the branch labels supplied, is the table printed in the paper:
+| script | what it gives |
+|---|---|
+| `signal/twoslit.py` | solver for two sound-hard slits; run alone, a self-check |
+| `signal/check_accuracy.py` | refinement and reciprocity at k = 60 and 250 |
+| `signal/sweep.py` | the field for 24 <= k <= 260, some minutes; writes `u4.npy`, which is included |
+| `signal/measure.py` | Table 1, and the position of the hidden tip B |
+| `signal/check_close_arrivals.py` | the arrival C,B,C, which Table 1 leaves out, separated from its two neighbours |
+| `signal/fig_two.py` | Figure 4 |
+| `fig_wave_grading.py`, `fit_orders.py` | Figure 5 and the four fitted orders on one hard slit |
+| `independent/fit_third_order.py` | the order of the two arrivals with three turns on one hard slit |
+| `fit_grazing_soft.py` | the order 5/2 on one soft slit |
+| `exp_wave_slit_hard.py`, `exp_wave_slit_soft.py` | the fields these fits read, in `data/` |
 
-```
-   sigma    exact%    pin max%    bur med%    bur max%       ok
-  0.0005    100.0%       0.148       0.021       0.124    12/12
-  0.0010    100.0%       0.296       0.042       0.248    12/12
-  0.0020     91.7%       0.593       0.083       0.494    12/12
-  0.0050     83.3%       1.484       0.608      57.377     6/12
-```
+`measure.py` prints seven arrivals and Table 1 has six. The seventh, C,B,C, has
+two neighbours closer than the windows of the table can separate, and its ratio
+oscillates between 0.90 and 1.11 there; `check_close_arrivals.py` treats it.
 
-The third block repeats it with the free-chord test disabled, which is the
-sentence about the threshold dropping to sigma = 0.002.
+The runs with a time limit (`SEED SECONDS`) stop by the clock, so their counts
+depend on the machine. The rank statistics of J in the paper are seeds 11 and
+12, 480 seconds each. All of these are samples, not proofs.
 
-**Condition (b) and the stability constant.**
+## A second implementation
 
-```
-python3 rigid4_closure.py
-```
+`independent/solver.py` computes the admissible distances from the definitions
+and shares no code with the top directory; `signal/` is built on a copy of it.
+`independent/check_distances.py` compares it with `data/data_E.npz`, computed by
+the first implementation.
 
-ends with the rank of the Jacobian of the record equations and its singular
-values:
+## Version 1 of the paper
 
-```
-equations of condition (b): 6   (G-F, G-H, G-D, H-E, H-G, H-F)
-   r = 6 > 2k = 4
-   singular values 2.1934  1.2048  1.0128  0.8437
-   rank 4, so condition (b) holds with margin 0.8437
-```
+Version 1 reconstructed the crack from the shortest arrivals alone, and the
+revised manuscript replaces that part. The following belong to version 1 only:
 
-The last number is the sigma_min of the Lipschitz bound in Section 4.4.
+- in the top directory, `reconstruct.py`, `rigid1_candidates.py` to
+  `rigid5_perturb.py`, `make_table_noise.py`, `exp_noise*.py`, `flip_study.py`,
+  `check_records.py`, `check_separation.py`;
+- in `independent/`, `rigidity.py` with `enumerate.c`
+  (`gcc -O3 enumerate.c -o enumerate -lm`), `compatible.py`, `random_cracks.py`,
+  `perturbation_table.py`, `check_nonrigid_spiral.py`, `misread_orders.py`,
+  `check_last_pivot_arcs.py`, `check_joining_and_deadend.py`,
+  `check_separation_random.py`;
+- `lean/`, described next.
 
-**The index-perturbation study.**
-
-```
-python3 flip_study.py
-```
-
-Forty-two perturbations of the integer labels, classified against the
-unperturbed run. Slow: each perturbation runs the reconstruction and the
-candidate enumeration under a time limit.
-
-**The figures.**
-
-```
-python3 fig_hull_blindness.py
-python3 fig_wave_grading.py
-```
-
-## The Lean part
+### The Lean part
 
 `lean/CrackLemmas.lean` contains 22 theorems: the arithmetic of the
 non-diffractive condition, the sector and vertex counts, the label condition
@@ -111,11 +112,13 @@ never `native_decide`, so the Lean kernel does the reduction itself; the file
 contains no `sorry`. `#print axioms` reports nothing beyond `propext` and
 `Quot.sound`, and the computational theorems depend on no axiom at all.
 
-What the Lean file does **not** certify, and the paper says so: three bounds
+What the Lean file does **not** certify: three bounds
 that the case analysis takes from the data — the number of records realizable
 between two placed positions, the largest number of records sharing one
 length, and the largest number a new point can realize to placed positions —
 are measured rather than proved, the record lengths being sums of square roots.
+
+The revised manuscript does not rely on the Lean file.
 
 ## Licence
 
