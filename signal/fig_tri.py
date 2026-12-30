@@ -26,8 +26,8 @@ if __name__=='__main__':
             if e in cr: continue
             a.plot(*V[list(e)].T,color='#d95f02' if e in ch else '#1f78b4',lw=1.6 if e in ch else .9,ls='--' if e in ch else '-')
         a.plot(*V.T,color='k',lw=2)
-        off={'E':[(-.2,.02),(.22,-.12),(.2,.18),(-.22,.15),(-.24,-.1),(.02,-.24),(.22,.12),(-.2,.16)],'N':[(.22,0),(-.18,.17),(-.13,-.2),(.02,.22),(.02,.2),(.18,-.12),(-.21,.1),(-.13,.07)]}[nm]
-        for i,p in enumerate(V): a.text(p[0]+off[i][0],p[1]+off[i][1],'ABCDEFGH'[i],ha='center',va='center',fontsize=11)
+        off={'E':[(-.2,.02),(.22,-.12),(.2,.18),(-.24,.18),(-.26,-.1),(.02,-.24),(.25,.13),(-.22,.18)],'N':[(.22,0),(-.18,.17),(-.13,-.2),(.12,-.26),(.02,.2),(.18,-.12),(-.2,.03),(-.21,.02)]}[nm]
+        for i,p in enumerate(V): a.text(p[0]+off[i][0],p[1]+off[i][1],'ABCDEFGH'[i],ha='center',va='center',fontsize=13)
         if nm=='N': a.set_xlim(1.0,6.1);a.set_ylim(1.5,4.7)
         a.set_aspect('equal');a.axis('off');print(nm,'chords',[''.join('ABCDEFGH'[i] for i in e) for e in ch],'triangles',[''.join('ABCDEFGH'[i] for i in t) for t in T])
         # least amplification: place vertices one at a time through triangles whose two others are placed

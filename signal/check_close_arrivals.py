@@ -13,3 +13,8 @@ for b in(14.,15.,16.,17.):
 for c in range(90,191,20):
     g=win(c,66);M=np.array([[np.sum(g*np.exp(1j*k*(b-a)))/np.sum(g) for b in T] for a in T])
     r=np.array([np.sum(g*k**2*u*np.exp(-1j*k*a))/np.sum(g) for a in T]);print('k=%d'%c,'alone %.3f'%(abs(r[0])/K),'fitted with its two neighbours %.3f'%(abs(np.linalg.solve(M,r)[0])/K))
+# C,A,D is followed after 0.18 by the same reflected trajectory; its ratio alone and fitted with it
+T=[d(X,C)+d(C,A)+d(A,D)+d(D,X),T[1]];K=2*abs(amp(P,E,x,'CAD'))
+for c in range(90,191,20):
+    g=win(c,66);M=np.array([[np.sum(g*np.exp(1j*k*(b-a)))/np.sum(g) for b in T] for a in T])
+    r=np.array([np.sum(g*k**2*u*np.exp(-1j*k*a))/np.sum(g) for a in T]);print('k=%d'%c,'C,A,D alone %.3f'%(abs(r[0])/K),'fitted with its neighbour %.3f'%(abs(np.linalg.solve(M,r)[0])/K))

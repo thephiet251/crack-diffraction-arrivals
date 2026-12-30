@@ -45,7 +45,7 @@ directory.
 |---|---|
 | `ambiguous_cracks.py` | the seven last legs of C_N, the rank of J, the deformation and the comparison of the data |
 | `ambiguous_cracks.py SEED SECONDS` | the rank of J on random arcs |
-| `check_stratum.py` | C_N lies in a stratum: twenty displacements at each of two sizes |
+| `check_stratum.py` | evidence that C_N lies in a stratum, twenty displacements at each of two sizes; and that the data change like \|Jw\| under a displacement w |
 | `visible_pairs.py` | rank with all visible pairs, on C_N and on the arcs of `ambiguous_arcs.txt` |
 | `propagation_of_errors.py` | the count of branches at three turns, 29 and 24 in common |
 | `fig_ambiguous_arc.py` | Figure 3 |
@@ -58,7 +58,7 @@ directory.
 | `signal/check_accuracy.py` | refinement and reciprocity at k = 60 and 250 |
 | `signal/sweep.py` | the field for 24 <= k <= 260, some minutes; writes `u4.npy`, which is included |
 | `signal/measure.py` | Table 1, and the position of the hidden tip B |
-| `signal/check_close_arrivals.py` | the arrival C,B,C, which Table 1 leaves out, separated from its two neighbours |
+| `signal/check_close_arrivals.py` | the arrival C,B,C, which Table 1 leaves out, separated from its two neighbours; C,A,D fitted with the reflected arrival that follows it |
 | `signal/fig_two.py` | Figure 4 |
 | `fig_wave_grading.py`, `fit_orders.py` | Figure 5 and the four fitted orders on one hard slit |
 | `independent/fit_third_order.py` | the order of the two arrivals with three turns on one hard slit |
